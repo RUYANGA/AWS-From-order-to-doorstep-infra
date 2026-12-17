@@ -1,0 +1,360 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="1165" viewBox="0 0 1960 1165" font-family="'Amazon Ember','Helvetica Neue',Helvetica,Arial,sans-serif">
+<defs>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.10"/></filter>
+<marker id="arrow-req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+<marker id="arrow-evt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6B86"/></marker>
+<marker id="arrow-auth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8C4FFF"/></marker>
+<marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D13212"/></marker>
+</defs>
+<rect x="0" y="0" width="1960" height="1165" fill="#FFFFFF"/>
+<text x="30" y="38" font-size="22" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Onward Logistics — From Order to Doorstep</text>
+<text x="30" y="60" font-size="12.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Serverless, event-driven ordering and delivery · one SAM template · test: eu-west-1 · prod: eu-central-1</text>
+<path d="M1235,44 L1273,44" stroke="#232F3E" stroke-width="2.1" marker-end="url(#arrow-req)"/>
+<text x="1281" y="48" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Request / write</text>
+<path d="M1410,44 L1448,44" stroke="#5A6B86" stroke-width="2.0" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<text x="1456" y="48" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Event (asynchronous)</text>
+<path d="M1585,44 L1623,44" stroke="#8C4FFF" stroke-width="2.0" stroke-dasharray="2 4" marker-end="url(#arrow-auth)"/>
+<text x="1631" y="48" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Sign-in</text>
+<path d="M1760,44 L1798,44" stroke="#D13212" stroke-width="2.0" stroke-dasharray="5 4" marker-end="url(#arrow-fail)"/>
+<text x="1806" y="48" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Failure path</text>
+<rect x="215" y="80" width="1525" height="1052" rx="10" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.4"/>
+<text x="229" y="102" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="start" style="">AWS Cloud</text>
+<text x="1725" y="1122" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="end" style="">Stack onward-&lt;env&gt; · every resource named onward-&lt;env&gt;-&lt;part&gt; and tagged</text>
+<rect x="20" y="140" width="180" height="590" rx="10" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.4"/>
+<text x="34" y="162" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Users</text>
+<rect x="240" y="125" width="230" height="960" rx="10" fill="#F3FAF1" stroke="#1D8102" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="254" y="147" font-size="13" font-weight="bold" fill="#1D8102" text-anchor="start" style="">Public endpoints</text>
+<text x="254" y="163" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Internet-facing, all behind sign-in</text>
+<rect x="490" y="125" width="460" height="380" rx="10" fill="#FFF8F1" stroke="#ED7100" stroke-width="1.4"/>
+<text x="504" y="147" font-size="13" font-weight="bold" fill="#ED7100" text-anchor="start" style="">Orders service</text>
+<text x="504" y="163" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Owns orders data · knows nothing of deliveries</text>
+<rect x="490" y="520" width="460" height="565" rx="10" fill="#FFF8F1" stroke="#ED7100" stroke-width="1.4"/>
+<text x="504" y="542" font-size="13" font-weight="bold" fill="#ED7100" text-anchor="start" style="">Deliveries service</text>
+<text x="504" y="558" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Owns deliveries data and proof photos</text>
+<rect x="965" y="125" width="215" height="960" rx="10" fill="#FDF3F8" stroke="#E7157B" stroke-width="1.4"/>
+<text x="979" y="147" font-size="13" font-weight="bold" fill="#E7157B" text-anchor="start" style="">Event routing</text>
+<text x="979" y="163" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Parts never call each other</text>
+<rect x="1195" y="125" width="530" height="595" rx="10" fill="#FDF3F8" stroke="#E7157B" stroke-width="1.4"/>
+<text x="1209" y="147" font-size="13" font-weight="bold" fill="#E7157B" text-anchor="start" style="">Notifications</text>
+<text x="1209" y="163" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Each with its own queue, ledger and topic</text>
+<rect x="1195" y="735" width="530" height="350" rx="10" fill="#F7F8FA" stroke="#5F6B7A" stroke-width="1.4"/>
+<text x="1209" y="757" font-size="13" font-weight="bold" fill="#5F6B7A" text-anchor="start" style="">Operations and failure stores</text>
+<rect x="1755" y="230" width="190" height="700" rx="10" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.4"/>
+<text x="1769" y="252" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Recipients</text>
+<rect x="33" y="200" width="155" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="41" y="213.0" width="36" height="36" rx="6" fill="#232F3E"/>
+<text x="59" y="237.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">●</text>
+<text x="85" y="218" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Customer</text>
+<text x="85" y="235" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Browser</text>
+<text x="85" y="251" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">signs up self-service</text>
+<rect x="33" y="560" width="155" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="41" y="573.0" width="36" height="36" rx="6" fill="#232F3E"/>
+<text x="59" y="597.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">●</text>
+<text x="85" y="578" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Rider (seeded)</text>
+<text x="85" y="595" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Browser</text>
+<text x="85" y="611" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">no self sign-up</text>
+<rect x="255" y="165" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="263" y="178.0" width="36" height="36" rx="6" fill="#DD344C"/>
+<text x="281" y="200.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">IdP</text>
+<text x="307" y="183" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon Cognito</text>
+<text x="307" y="200" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">User pool</text>
+<text x="307" y="216" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">groups: customers | riders</text>
+<rect x="255" y="270" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="263" y="283.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="281" y="307.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="307" y="288" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda · identity</text>
+<text x="307" y="305" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">post-confirmation</text>
+<text x="307" y="321" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">new user → customers only</text>
+<rect x="255" y="485" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="263" y="498.0" width="36" height="36" rx="6" fill="#8C4FFF"/>
+<text x="281" y="520.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">API</text>
+<text x="307" y="503" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon API Gateway</text>
+<text x="307" y="520" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">HTTP API</text>
+<text x="307" y="536" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">JWT authorizer · 25 rps</text>
+<rect x="255" y="925" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="263" y="938.0" width="36" height="36" rx="6" fill="#DD344C"/>
+<text x="281" y="960.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">AMP</text>
+<text x="307" y="943" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Amplify Hosting</text>
+<text x="307" y="960" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Web app</text>
+<text x="307" y="976" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">built from the app repo</text>
+<rect x="505" y="170" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="183.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="531" y="207.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="557" y="188" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="557" y="205" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">orders-api</text>
+<text x="557" y="221" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">POST/GET /orders · customers</text>
+<rect x="735" y="170" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="183.0" width="36" height="36" rx="6" fill="#C925D1"/>
+<text x="761" y="205.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">DDB</text>
+<text x="787" y="188" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon DynamoDB</text>
+<text x="787" y="205" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">orders table</text>
+<text x="787" y="221" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">stream = outbox</text>
+<rect x="505" y="290" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="303.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="531" y="327.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="557" y="308" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="557" y="325" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">orders-status-updater</text>
+<text x="557" y="341" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">conditional update</text>
+<rect x="735" y="290" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="303.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="761" y="327.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="787" y="308" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="787" y="325" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">orders-outbox-relay</text>
+<text x="787" y="341" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">stream → bus, retries forever</text>
+<rect x="735" y="410" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="423.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="761" y="445.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="787" y="428" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="787" y="445" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">order-status</text>
+<text x="787" y="461" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">queue + DLQ</text>
+<rect x="505" y="565" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="578.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="531" y="602.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="557" y="583" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="557" y="600" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">deliveries-api</text>
+<text x="557" y="616" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">GET /deliveries · photo form</text>
+<rect x="505" y="675" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="688.0" width="36" height="36" rx="6" fill="#C925D1"/>
+<text x="531" y="710.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">DDB</text>
+<text x="557" y="693" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon DynamoDB</text>
+<text x="557" y="710" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">deliveries table</text>
+<text x="557" y="726" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">no customer email stored</text>
+<rect x="735" y="675" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="688.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="761" y="712.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="787" y="693" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="787" y="710" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">deliveries-outbox-relay</text>
+<text x="787" y="726" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">stream → bus</text>
+<rect x="505" y="785" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="798.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="531" y="822.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="557" y="803" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="557" y="820" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">deliveries-intake</text>
+<text x="557" y="836" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">creates open delivery</text>
+<rect x="735" y="785" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="798.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="761" y="820.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="787" y="803" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="787" y="820" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">delivery-intake</text>
+<text x="787" y="836" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">queue + DLQ</text>
+<rect x="505" y="895" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="513" y="908.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="531" y="932.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="557" y="913" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="557" y="930" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">deliveries-completion</text>
+<text x="557" y="946" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">marks delivered once</text>
+<rect x="735" y="895" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="908.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="761" y="930.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="787" y="913" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="787" y="930" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">photo-uploaded</text>
+<text x="787" y="946" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">queue + DLQ</text>
+<rect x="735" y="1005" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="743" y="1018.0" width="36" height="36" rx="6" fill="#7AA116"/>
+<text x="761" y="1040.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">S3</text>
+<text x="787" y="1023" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon S3</text>
+<text x="787" y="1040" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Proof photos (private)</text>
+<text x="787" y="1056" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">no public access · TLS only</text>
+<rect x="972" y="170" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="980" y="183.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="998" y="205.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">EB</text>
+<text x="1024" y="188" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon EventBridge</text>
+<text x="1024" y="205" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">onward-&lt;env&gt;-events</text>
+<text x="1024" y="221" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">custom bus</text>
+<rect x="972" y="880" width="200" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="980" y="893.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="998" y="915.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">EB</text>
+<text x="1024" y="898" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon EventBridge</text>
+<text x="1024" y="915" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">default bus</text>
+<text x="1024" y="931" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">S3 Object Created</text>
+<rect x="1210" y="185" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="198.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1236" y="220.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="1262" y="203" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="1262" y="220" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">rider-alerts</text>
+<text x="1262" y="236" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">hears OrderPlaced · queue + DLQ</text>
+<rect x="1475" y="185" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="198.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="1501" y="222.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="1527" y="203" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="1527" y="220" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">rider-alerts</text>
+<text x="1527" y="236" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">one email per order</text>
+<rect x="1210" y="300" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="313.0" width="36" height="36" rx="6" fill="#C925D1"/>
+<text x="1236" y="335.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">DDB</text>
+<text x="1262" y="318" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon DynamoDB</text>
+<text x="1262" y="335" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">rider-alerts-ledger</text>
+<text x="1262" y="351" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">idempotency</text>
+<rect x="1475" y="300" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="313.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1501" y="335.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SNS</text>
+<text x="1527" y="318" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SNS</text>
+<text x="1527" y="335" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">rider-alerts topic</text>
+<text x="1527" y="351" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">every rider subscribed</text>
+<rect x="1210" y="450" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="463.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1236" y="485.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="1262" y="468" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="1262" y="485" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">customer-alerts</text>
+<text x="1262" y="501" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">OrderCompleted, CustomerRegistered</text>
+<rect x="1475" y="450" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="463.0" width="36" height="36" rx="6" fill="#ED7100"/>
+<text x="1501" y="487.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">λ</text>
+<text x="1527" y="468" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">AWS Lambda</text>
+<text x="1527" y="485" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">customer-alerts</text>
+<text x="1527" y="501" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">subscribe · notify once</text>
+<rect x="1210" y="565" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="578.0" width="36" height="36" rx="6" fill="#C925D1"/>
+<text x="1236" y="600.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">DDB</text>
+<text x="1262" y="583" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon DynamoDB</text>
+<text x="1262" y="600" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">customer-alerts-ledger</text>
+<text x="1262" y="616" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">idempotency</text>
+<rect x="1475" y="565" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="578.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1501" y="600.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SNS</text>
+<text x="1527" y="583" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SNS</text>
+<text x="1527" y="600" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">customer topic</text>
+<text x="1527" y="616" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">filter policy per customer</text>
+<rect x="1210" y="785" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="798.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1236" y="820.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">CW</text>
+<text x="1262" y="803" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon CloudWatch</text>
+<text x="1262" y="820" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">9 alarms</text>
+<text x="1262" y="836" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">any DLQ &gt; 0 · relay lag</text>
+<rect x="1475" y="785" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="798.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1501" y="820.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SNS</text>
+<text x="1527" y="809" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SNS</text>
+<text x="1527" y="827" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">ops-alarms topic</text>
+<rect x="1210" y="895" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1218" y="908.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1236" y="930.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="1262" y="913" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="1262" y="930" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">event-delivery-dlq</text>
+<text x="1262" y="946" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">bus could not deliver</text>
+<rect x="1475" y="895" width="235" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1483" y="908.0" width="36" height="36" rx="6" fill="#E7157B"/>
+<text x="1501" y="930.0" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">SQS</text>
+<text x="1527" y="913" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Amazon SQS</text>
+<text x="1527" y="930" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">stream-failures-dlq</text>
+<text x="1527" y="946" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">from both outbox relays</text>
+<rect x="1768" y="300" width="165" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1776" y="313.0" width="36" height="36" rx="6" fill="#232F3E"/>
+<text x="1794" y="337.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">✉</text>
+<text x="1820" y="324" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Email</text>
+<text x="1820" y="342" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Every rider</text>
+<rect x="1768" y="565" width="165" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1776" y="578.0" width="36" height="36" rx="6" fill="#232F3E"/>
+<text x="1794" y="602.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">✉</text>
+<text x="1820" y="589" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Email</text>
+<text x="1820" y="607" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">That customer only</text>
+<rect x="1768" y="785" width="165" height="62" rx="7" fill="#FFFFFF" stroke="#C6CCD5" stroke-width="1.1" filter="url(#shadow)"/>
+<rect x="1776" y="798.0" width="36" height="36" rx="6" fill="#232F3E"/>
+<text x="1794" y="822.0" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle" style="">✉</text>
+<text x="1820" y="809" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Email</text>
+<text x="1820" y="827" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="start" style="">Operations</text>
+<text x="985" y="262" font-size="11" font-weight="bold" fill="#E7157B" text-anchor="start" style="">Events</text>
+<rect x="985" y="272" width="90.6" height="20" rx="10" fill="#E7157B" fill-opacity="0.12" stroke="#E7157B" stroke-width="1"/>
+<text x="1030.3" y="286" font-size="10.5" font-weight="bold" fill="#E7157B" text-anchor="middle" style="">OrderPlaced</text>
+<text x="1160" y="286" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="end" style="">orders</text>
+<rect x="985" y="302" width="110.39999999999999" height="20" rx="10" fill="#E7157B" fill-opacity="0.12" stroke="#E7157B" stroke-width="1"/>
+<text x="1040.2" y="316" font-size="10.5" font-weight="bold" fill="#E7157B" text-anchor="middle" style="">OrderCompleted</text>
+<text x="1160" y="316" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="end" style="">orders</text>
+<rect x="985" y="332" width="110.39999999999999" height="20" rx="10" fill="#E7157B" fill-opacity="0.12" stroke="#E7157B" stroke-width="1"/>
+<text x="1040.2" y="346" font-size="10.5" font-weight="bold" fill="#E7157B" text-anchor="middle" style="">OrderDelivered</text>
+<text x="1160" y="346" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="end" style="">deliveries</text>
+<rect x="985" y="362" width="136.8" height="20" rx="10" fill="#E7157B" fill-opacity="0.12" stroke="#E7157B" stroke-width="1"/>
+<text x="1053.4" y="376" font-size="10.5" font-weight="bold" fill="#E7157B" text-anchor="middle" style="">CustomerRegistered</text>
+<text x="1160" y="376" font-size="9.5" font-weight="normal" fill="#5F6B7A" text-anchor="end" style="">identity</text>
+<text x="985" y="478" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Each rule → one consumer's SQS</text>
+<text x="985" y="492" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">queue: 14-day retention,</text>
+<text x="985" y="506" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">10 attempts, then its DLQ</text>
+<text x="985" y="534" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Rule retries: 185× / 24 h</text>
+<text x="985" y="548" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Archive: 14 days (replay)</text>
+<text x="985" y="576" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">Outbox: an order is announced</text>
+<text x="985" y="590" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">from its table stream, so a</text>
+<text x="985" y="604" font-size="10.5" font-weight="normal" fill="#232F3E" text-anchor="start" style="">saved order is never lost</text>
+<text x="985" y="960" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">only keys under proofs/</text>
+<text x="1210" y="1010" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Every DLQ keeps 14 days and raises an alarm. After a fix, the work is redriven</text>
+<text x="1210" y="1025" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">(scripts/recover.sh); the ledgers stop any email from being sent twice.</text>
+<text x="1210" y="700" font-size="10.5" font-weight="normal" fill="#5F6B7A" text-anchor="start" style="">Riders' list never includes customer email; customer mail is filtered by customerId.</text>
+<path d="M188.0,215.0 L255.0,215.0" fill="none" stroke="#8C4FFF" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#arrow-auth)"/>
+<rect x="199.4" y="197.0" width="45.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="222" y="208" font-size="10" font-weight="bold" fill="#8C4FFF" text-anchor="middle" style="">sign in</text>
+<path d="M188.0,575.0 L210.0,575.0 L210.0,222.0 L255.0,222.0" fill="none" stroke="#8C4FFF" stroke-width="1.6" stroke-dasharray="2 4" marker-end="url(#arrow-auth)"/>
+<path d="M188.0,247.0 L226.0,247.0 L226.0,508.0 L255.0,508.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="321.2" y="467.0" width="67.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="355" y="478" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">HTTPS + JWT</text>
+<path d="M188.0,607.0 L234.0,607.0 L234.0,524.0 L255.0,524.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M110.0,730.0 L110.0,955.0 L255.0,955.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="143.4" y="937.0" width="73.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="180" y="948" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">load web app</text>
+<path d="M60.0,730.0 L60.0,1110.0 L835.0,1110.0 L835.0,1067.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="217.0" y="1094.0" width="426.0" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="430" y="1105" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">Rider uploads photo with a pre-signed POST — it never passes through Lambda</text>
+<path d="M355.0,227.0 L355.0,270.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="357.4" y="249.0" width="45.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="380" y="260" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">trigger</text>
+<path d="M455.0,301.0 L478.0,301.0 L478.0,97.0 L1155.0,97.0 L1155.0,170.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="706.6" y="81.0" width="106.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="760" y="92" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">CustomerRegistered</text>
+<path d="M455.0,508.0 L485.0,508.0 L485.0,201.0 L505.0,201.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M455.0,524.0 L485.0,524.0 L485.0,596.0 L505.0,596.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M705.0,201.0 L735.0,201.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="705.8" y="183.0" width="28.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="720" y="194" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">save</text>
+<path d="M835.0,232.0 L835.0,290.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="840.2" y="272.0" width="39.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="860" y="283" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">stream</text>
+<path d="M935.0,321.0 L972.0,321.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M972.0,441.0 L935.0,441.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="897.8" y="423.0" width="84.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="940" y="434" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">OrderDelivered</text>
+<path d="M735.0,441.0 L605.0,441.0 L605.0,352.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M705.0,321.0 L720.0,321.0 L720.0,215.0 L735.0,215.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M555.0,627.0 L555.0,675.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="560.8" y="644.0" width="28.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="575" y="655" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">read</text>
+<path d="M705.0,706.0 L735.0,706.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="700.2" y="688.0" width="39.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="720" y="699" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">stream</text>
+<path d="M935.0,706.0 L972.0,706.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="897.8" y="688.0" width="84.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="940" y="699" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">OrderDelivered</text>
+<path d="M972.0,816.0 L935.0,816.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="906.2" y="798.0" width="67.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="940" y="809" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">OrderPlaced</text>
+<path d="M735.0,816.0 L705.0,816.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M605.0,785.0 L605.0,737.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="610.8" y="759.0" width="28.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="625" y="770" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">save</text>
+<path d="M972.0,926.0 L935.0,941.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="893.8" y="908.0" width="84.4" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="936" y="919" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">Object Created</text>
+<path d="M735.0,926.0 L705.0,926.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M505.0,926.0 L497.0,926.0 L497.0,716.0 L505.0,716.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M935.0,1036.0 L1072.0,1036.0 L1072.0,942.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<rect x="984.6" y="1019.0" width="50.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1010" y="1030" font-size="10" font-weight="bold" fill="#5A6B86" text-anchor="middle" style="">S3 event</text>
+<path d="M1172.0,216.0 L1210.0,216.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1172.0,216.0 L1186.0,216.0 L1186.0,481.0 L1210.0,481.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1445.0,216.0 L1475.0,216.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1592.5,247.0 L1592.5,300.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="1597.4" y="282.0" width="45.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1620" y="293" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">publish</text>
+<path d="M1512.5,247.0 L1512.0,280.0 L1327.0,280.0 L1327.5,300.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="1400.2" y="263.0" width="39.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1420" y="274" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">record</text>
+<path d="M1710.0,331.0 L1768.0,331.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1445.0,481.0 L1475.0,481.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1592.5,512.0 L1592.5,565.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="1597.4" y="547.0" width="45.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1620" y="558" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">publish</text>
+<path d="M1512.5,512.0 L1512.0,545.0 L1327.0,545.0 L1327.5,565.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<rect x="1400.2" y="528.0" width="39.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1420" y="539" font-size="10" font-weight="bold" fill="#232F3E" text-anchor="middle" style="">record</text>
+<path d="M1710.0,596.0 L1768.0,596.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1445.0,816.0 L1475.0,816.0" fill="none" stroke="#232F3E" stroke-width="1.7" marker-end="url(#arrow-req)"/>
+<path d="M1710.0,816.0 L1768.0,816.0" fill="none" stroke="#5A6B86" stroke-width="1.6" stroke-dasharray="7 4" marker-end="url(#arrow-evt)"/>
+<path d="M1172.0,899.0 L1190.0,899.0 L1190.0,926.0 L1210.0,926.0" fill="none" stroke="#D13212" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-fail)"/>
+</svg>
