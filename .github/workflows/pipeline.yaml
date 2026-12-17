@@ -18,6 +18,9 @@
 #   variables TESTING_/PROD_ PIPELINE_EXECUTION_ROLE, CLOUDFORMATION_EXECUTION_ROLE,
 #             ARTIFACTS_BUCKET; TEST_/PROD_ RIDER1_EMAIL, RIDER2_EMAIL;
 #             APP_REPOSITORY (owner/from-order-to-doorstep-app); APP_BRANCH (default main)
+#             FRONTEND_ENABLED ("true" once the Amplify GitHub token is stored with
+#               scripts/store-github-token.sh; until then the web app is skipped)
+#             TEST_/PROD_ ALARM_EMAIL (optional)
 #   secret    APP_REPO_TOKEN  only if the app repository is private
 #             (fine-grained, app repo only, Contents read-only)
 #
@@ -151,8 +154,9 @@ jobs:
           packaged-template: packaged-testing.yaml
           rider1-email: ${{ vars.TEST_RIDER1_EMAIL }}
           rider2-email: ${{ vars.TEST_RIDER2_EMAIL }}
-          frontend-repository-url: ${{ github.server_url }}/${{ vars.APP_REPOSITORY }}
+          frontend-repository-url: ${{ vars.FRONTEND_ENABLED == 'true' && format('{0}/{1}', github.server_url, vars.APP_REPOSITORY) || '' }}
           frontend-branch: ${{ vars.APP_BRANCH || 'main' }}
+          alarm-email: ${{ vars.TEST_ALARM_EMAIL }}
 
   deploy-prod:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy_prod
@@ -175,5 +179,6 @@ jobs:
           packaged-template: packaged-prod.yaml
           rider1-email: ${{ vars.PROD_RIDER1_EMAIL }}
           rider2-email: ${{ vars.PROD_RIDER2_EMAIL }}
-          frontend-repository-url: ${{ github.server_url }}/${{ vars.APP_REPOSITORY }}
+          frontend-repository-url: ${{ vars.FRONTEND_ENABLED == 'true' && format('{0}/{1}', github.server_url, vars.APP_REPOSITORY) || '' }}
           frontend-branch: ${{ vars.APP_BRANCH || 'main' }}
+          alarm-email: ${{ vars.PROD_ALARM_EMAIL }}
