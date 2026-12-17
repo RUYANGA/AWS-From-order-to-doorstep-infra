@@ -37,13 +37,15 @@ runs:
         ALARM_EMAIL: ${{ inputs.alarm-email }}
       run: |
         # SAM rejects "Key=" with an empty value: pass only settings that are
-        # set, the rest keep the template defaults.
+        # set, the rest keep the template defaults. samconfig.toml enables
+        # resolve_s3 for local deploys; the pipeline uses its own artifacts
+        # bucket instead, so --no-resolve-s3.
         OVERRIDES=("Environment=${ENVIRONMENT}" "Rider1Email=${RIDER1_EMAIL}" "Rider2Email=${RIDER2_EMAIL}")
         [ -n "$FRONTEND_REPOSITORY_URL" ] && OVERRIDES+=("FrontendRepositoryUrl=${FRONTEND_REPOSITORY_URL}" "FrontendBranch=${FRONTEND_BRANCH}")
         [ -n "$ALARM_EMAIL" ] && OVERRIDES+=("AlarmEmail=${ALARM_EMAIL}")
         sam deploy --config-env "$ENVIRONMENT" --config-file "$PWD/samconfig.toml" \
           --template "${{ inputs.packaged-template }}" \
-          --s3-bucket "${{ inputs.artifacts-bucket }}" \
+          --s3-bucket "${{ inputs.artifacts-bucket }}" --no-resolve-s3 \
           --role-arn "${{ inputs.cloudformation-role }}" \
           --no-confirm-changeset --no-fail-on-empty-changeset \
           --parameter-overrides "${OVERRIDES[@]}"
