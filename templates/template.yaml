@@ -94,7 +94,7 @@ Resources:
     Properties:
       LayerName: !Sub ${ProjectName}-${Environment}-common
       Description: Shared helpers (HTTP roles, reliable SQS handling, idempotency, outbox relay)
-      ContentUri: ../from-order-to-doorstep-app/src/layers/common/
+      ContentUri: ../../from-order-to-doorstep-app/src/layers/common/
       CompatibleRuntimes: [python3.12]
       CompatibleArchitectures: [arm64]
     Metadata:
@@ -294,7 +294,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-identity-post-confirmation
       Description: Puts every self-registered user in the customers group and announces CustomerRegistered
-      CodeUri: ../from-order-to-doorstep-app/src/identity/post_confirmation/
+      CodeUri: ../../from-order-to-doorstep-app/src/identity/post_confirmation/
       Handler: app.handler
       Timeout: 5
       Policies:
@@ -640,7 +640,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-orders-api
       Description: Customers place orders and list their own orders
-      CodeUri: ../from-order-to-doorstep-app/src/orders/api/
+      CodeUri: ../../from-order-to-doorstep-app/src/orders/api/
       Handler: app.handler
       Environment:
         Variables:
@@ -660,7 +660,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-orders-outbox-relay
       Description: Announces OrderPlaced / OrderCompleted from the Orders table stream
-      CodeUri: ../from-order-to-doorstep-app/src/orders/outbox_relay/
+      CodeUri: ../../from-order-to-doorstep-app/src/orders/outbox_relay/
       Handler: app.handler
       Environment:
         Variables:
@@ -688,7 +688,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-orders-status-updater
       Description: Marks an order delivered when the deliveries service says so
-      CodeUri: ../from-order-to-doorstep-app/src/orders/status_updater/
+      CodeUri: ../../from-order-to-doorstep-app/src/orders/status_updater/
       Handler: app.handler
       Environment:
         Variables:
@@ -795,7 +795,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-deliveries-intake
       Description: Opens a delivery for every OrderPlaced event
-      CodeUri: ../from-order-to-doorstep-app/src/deliveries/intake/
+      CodeUri: ../../from-order-to-doorstep-app/src/deliveries/intake/
       Handler: app.handler
       Environment:
         Variables:
@@ -818,7 +818,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-deliveries-api
       Description: Riders list open deliveries and get a pre-signed photo upload
-      CodeUri: ../from-order-to-doorstep-app/src/deliveries/api/
+      CodeUri: ../../from-order-to-doorstep-app/src/deliveries/api/
       Handler: app.handler
       Environment:
         Variables:
@@ -843,7 +843,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-deliveries-completion
       Description: Completes a delivery when its proof photo lands in S3
-      CodeUri: ../from-order-to-doorstep-app/src/deliveries/completion/
+      CodeUri: ../../from-order-to-doorstep-app/src/deliveries/completion/
       Handler: app.handler
       Environment:
         Variables:
@@ -866,7 +866,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-deliveries-outbox-relay
       Description: Announces OrderDelivered from the Deliveries table stream
-      CodeUri: ../from-order-to-doorstep-app/src/deliveries/outbox_relay/
+      CodeUri: ../../from-order-to-doorstep-app/src/deliveries/outbox_relay/
       Handler: app.handler
       Environment:
         Variables:
@@ -931,7 +931,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-rider-alerts
       Description: Emails every rider once per new order
-      CodeUri: ../from-order-to-doorstep-app/src/notifications/rider_alerts/
+      CodeUri: ../../from-order-to-doorstep-app/src/notifications/rider_alerts/
       Handler: app.handler
       Environment:
         Variables:
@@ -962,7 +962,7 @@ Resources:
     Properties:
       FunctionName: !Sub ${ProjectName}-${Environment}-customer-alerts
       Description: Subscribes new customers and emails a customer once when their order is delivered
-      CodeUri: ../from-order-to-doorstep-app/src/notifications/customer_alerts/
+      CodeUri: ../../from-order-to-doorstep-app/src/notifications/customer_alerts/
       Handler: app.handler
       Environment:
         Variables:
