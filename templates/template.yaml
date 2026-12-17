@@ -194,8 +194,10 @@ Resources:
       Username: !Ref Rider1Email
       DesiredDeliveryMediums: [EMAIL]
       UserAttributes:
-        - { Name: email, Value: !Ref Rider1Email }
-        - { Name: email_verified, Value: "true" }
+        - Name: email
+          Value: !Ref Rider1Email
+        - Name: email_verified
+          Value: "true"
 
   Rider1InRidersGroup:
     Type: AWS::Cognito::UserPoolUserToGroupAttachment
@@ -218,8 +220,10 @@ Resources:
       Username: !Ref Rider2Email
       DesiredDeliveryMediums: [EMAIL]
       UserAttributes:
-        - { Name: email, Value: !Ref Rider2Email }
-        - { Name: email_verified, Value: "true" }
+        - Name: email
+          Value: !Ref Rider2Email
+        - Name: email_verified
+          Value: "true"
 
   Rider2InRidersGroup:
     Type: AWS::Cognito::UserPoolUserToGroupAttachment
@@ -243,8 +247,10 @@ Resources:
       Username: !Ref Rider3Email
       DesiredDeliveryMediums: [EMAIL]
       UserAttributes:
-        - { Name: email, Value: !Ref Rider3Email }
-        - { Name: email_verified, Value: "true" }
+        - Name: email
+          Value: !Ref Rider3Email
+        - Name: email_verified
+          Value: "true"
 
   Rider3InRidersGroup:
     Type: AWS::Cognito::UserPoolUserToGroupAttachment
@@ -270,8 +276,10 @@ Resources:
       Username: !Ref Rider4Email
       DesiredDeliveryMediums: [EMAIL]
       UserAttributes:
-        - { Name: email, Value: !Ref Rider4Email }
-        - { Name: email_verified, Value: "true" }
+        - Name: email
+          Value: !Ref Rider4Email
+        - Name: email_verified
+          Value: "true"
 
   Rider4InRidersGroup:
     Type: AWS::Cognito::UserPoolUserToGroupAttachment
@@ -344,11 +352,13 @@ Resources:
         Version: "2012-10-17"
         Statement:
           - Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt EventDeliveryDLQ.Arn
             Condition:
-              StringEquals: { aws:SourceAccount: !Ref AWS::AccountId }
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
 
   # Stream records a relay gave up on (pointer to shard/sequence for replay).
   StreamFailuresDLQ:
@@ -468,8 +478,11 @@ Resources:
       Targets:
         - Id: rider-alerts
           Arn: !GetAtt RiderAlertsQueue.Arn
-          RetryPolicy: { MaximumRetryAttempts: 185, MaximumEventAgeInSeconds: 86400 }
-          DeadLetterConfig: { Arn: !GetAtt EventDeliveryDLQ.Arn }
+          RetryPolicy:
+            MaximumRetryAttempts: 185
+            MaximumEventAgeInSeconds: 86400
+          DeadLetterConfig:
+            Arn: !GetAtt EventDeliveryDLQ.Arn
 
   OrderPlacedToDeliveryIntakeRule:
     Type: AWS::Events::Rule
@@ -482,8 +495,11 @@ Resources:
       Targets:
         - Id: delivery-intake
           Arn: !GetAtt DeliveryIntakeQueue.Arn
-          RetryPolicy: { MaximumRetryAttempts: 185, MaximumEventAgeInSeconds: 86400 }
-          DeadLetterConfig: { Arn: !GetAtt EventDeliveryDLQ.Arn }
+          RetryPolicy:
+            MaximumRetryAttempts: 185
+            MaximumEventAgeInSeconds: 86400
+          DeadLetterConfig:
+            Arn: !GetAtt EventDeliveryDLQ.Arn
 
   OrderDeliveredToOrderStatusRule:
     Type: AWS::Events::Rule
@@ -496,8 +512,11 @@ Resources:
       Targets:
         - Id: order-status
           Arn: !GetAtt OrderStatusQueue.Arn
-          RetryPolicy: { MaximumRetryAttempts: 185, MaximumEventAgeInSeconds: 86400 }
-          DeadLetterConfig: { Arn: !GetAtt EventDeliveryDLQ.Arn }
+          RetryPolicy:
+            MaximumRetryAttempts: 185
+            MaximumEventAgeInSeconds: 86400
+          DeadLetterConfig:
+            Arn: !GetAtt EventDeliveryDLQ.Arn
 
   CustomerEventsToCustomerAlertsRule:
     Type: AWS::Events::Rule
@@ -513,8 +532,11 @@ Resources:
       Targets:
         - Id: customer-alerts
           Arn: !GetAtt CustomerAlertsQueue.Arn
-          RetryPolicy: { MaximumRetryAttempts: 185, MaximumEventAgeInSeconds: 86400 }
-          DeadLetterConfig: { Arn: !GetAtt EventDeliveryDLQ.Arn }
+          RetryPolicy:
+            MaximumRetryAttempts: 185
+            MaximumEventAgeInSeconds: 86400
+          DeadLetterConfig:
+            Arn: !GetAtt EventDeliveryDLQ.Arn
 
   # S3 publishes object events on the account's default bus.
   PhotoUploadedRule:
@@ -529,12 +551,16 @@ Resources:
           bucket:
             name: [!Ref PhotosBucket]
           object:
-            key: [{ prefix: proofs/ }]
+            key:
+              - prefix: proofs/
       Targets:
         - Id: photo-uploaded
           Arn: !GetAtt PhotoUploadedQueue.Arn
-          RetryPolicy: { MaximumRetryAttempts: 185, MaximumEventAgeInSeconds: 86400 }
-          DeadLetterConfig: { Arn: !GetAtt EventDeliveryDLQ.Arn }
+          RetryPolicy:
+            MaximumRetryAttempts: 185
+            MaximumEventAgeInSeconds: 86400
+          DeadLetterConfig:
+            Arn: !GetAtt EventDeliveryDLQ.Arn
 
   RuleTargetQueuesPolicy:
     Type: AWS::SQS::QueuePolicy
@@ -550,34 +576,49 @@ Resources:
         Statement:
           - Sid: RiderAlertsFromRule
             Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt RiderAlertsQueue.Arn
-            Condition: { ArnEquals: { aws:SourceArn: !GetAtt OrderPlacedToRiderAlertsRule.Arn } }
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt OrderPlacedToRiderAlertsRule.Arn
           - Sid: DeliveryIntakeFromRule
             Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt DeliveryIntakeQueue.Arn
-            Condition: { ArnEquals: { aws:SourceArn: !GetAtt OrderPlacedToDeliveryIntakeRule.Arn } }
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt OrderPlacedToDeliveryIntakeRule.Arn
           - Sid: OrderStatusFromRule
             Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt OrderStatusQueue.Arn
-            Condition: { ArnEquals: { aws:SourceArn: !GetAtt OrderDeliveredToOrderStatusRule.Arn } }
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt OrderDeliveredToOrderStatusRule.Arn
           - Sid: CustomerAlertsFromRule
             Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt CustomerAlertsQueue.Arn
-            Condition: { ArnEquals: { aws:SourceArn: !GetAtt CustomerEventsToCustomerAlertsRule.Arn } }
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt CustomerEventsToCustomerAlertsRule.Arn
           - Sid: PhotoUploadedFromRule
             Effect: Allow
-            Principal: { Service: events.amazonaws.com }
+            Principal:
+              Service: events.amazonaws.com
             Action: sqs:SendMessage
             Resource: !GetAtt PhotoUploadedQueue.Arn
-            Condition: { ArnEquals: { aws:SourceArn: !GetAtt PhotoUploadedRule.Arn } }
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt PhotoUploadedRule.Arn
 
   # ===========================================================================
   # Public HTTP API (JWT-protected on every route)
@@ -617,17 +658,24 @@ Resources:
       TableName: !Sub ${ProjectName}-${Environment}-orders
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - { AttributeName: orderId, AttributeType: S }
-        - { AttributeName: customerId, AttributeType: S }
-        - { AttributeName: createdAt, AttributeType: N }
+        - AttributeName: orderId
+          AttributeType: S
+        - AttributeName: customerId
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: N
       KeySchema:
-        - { AttributeName: orderId, KeyType: HASH }
+        - AttributeName: orderId
+          KeyType: HASH
       GlobalSecondaryIndexes:
         - IndexName: byCustomer
           KeySchema:
-            - { AttributeName: customerId, KeyType: HASH }
-            - { AttributeName: createdAt, KeyType: RANGE }
-          Projection: { ProjectionType: ALL }
+            - AttributeName: customerId
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
       StreamSpecification:
         StreamViewType: NEW_AND_OLD_IMAGES   # the outbox
       PointInTimeRecoverySpecification:
@@ -646,14 +694,21 @@ Resources:
         Variables:
           ORDERS_TABLE: !Ref OrdersTable
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref OrdersTable }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OrdersTable
       Events:
         PlaceOrder:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /orders, Method: POST }
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /orders
+            Method: POST
         ListOrders:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /orders, Method: GET }
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /orders
+            Method: GET
 
   OrdersOutboxRelayFunction:
     Type: AWS::Serverless::Function
@@ -666,8 +721,10 @@ Resources:
         Variables:
           EVENT_SOURCE: onward.orders
       Policies:
-        - EventBridgePutEventsPolicy: { EventBusName: !Ref EventBus }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt StreamFailuresDLQ.QueueName }
+        - EventBridgePutEventsPolicy:
+            EventBusName: !Ref EventBus
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt StreamFailuresDLQ.QueueName
       Events:
         OrdersStream:
           Type: DynamoDB
@@ -695,8 +752,10 @@ Resources:
           ORDERS_TABLE: !Ref OrdersTable
           DEAD_LETTER_QUEUE_URL: !Ref OrderStatusDLQ
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref OrdersTable }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt OrderStatusDLQ.QueueName }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OrdersTable
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt OrderStatusDLQ.QueueName
       Events:
         Queue:
           Type: SQS
@@ -704,7 +763,8 @@ Resources:
             Queue: !GetAtt OrderStatusQueue.Arn
             BatchSize: 10
             FunctionResponseTypes: [ReportBatchItemFailures]
-            ScalingConfig: { MaximumConcurrency: 5 }
+            ScalingConfig:
+              MaximumConcurrency: 5
 
   # ===========================================================================
   # Deliveries service (owns DeliveriesTable and the photo bucket)
@@ -717,17 +777,24 @@ Resources:
       TableName: !Sub ${ProjectName}-${Environment}-deliveries
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - { AttributeName: orderId, AttributeType: S }
-        - { AttributeName: status, AttributeType: S }
-        - { AttributeName: placedAt, AttributeType: N }
+        - AttributeName: orderId
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: placedAt
+          AttributeType: N
       KeySchema:
-        - { AttributeName: orderId, KeyType: HASH }
+        - AttributeName: orderId
+          KeyType: HASH
       GlobalSecondaryIndexes:
         - IndexName: byStatus
           KeySchema:
-            - { AttributeName: status, KeyType: HASH }
-            - { AttributeName: placedAt, KeyType: RANGE }
-          Projection: { ProjectionType: ALL }
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: placedAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
       StreamSpecification:
         StreamViewType: NEW_AND_OLD_IMAGES
       PointInTimeRecoverySpecification:
@@ -747,10 +814,12 @@ Resources:
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
       OwnershipControls:
-        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
       BucketEncryption:
         ServerSideEncryptionConfiguration:
-          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
             BucketKeyEnabled: true
       NotificationConfiguration:
         EventBridgeConfiguration:
@@ -769,10 +838,12 @@ Resources:
             Status: Enabled
             Prefix: proofs/
             Transitions:
-              - { StorageClass: STANDARD_IA, TransitionInDays: 30 }
+              - StorageClass: STANDARD_IA
+                TransitionInDays: 30
           - Id: abort-incomplete-uploads
             Status: Enabled
-            AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 }
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
 
   PhotosBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -788,7 +859,9 @@ Resources:
             Resource:
               - !GetAtt PhotosBucket.Arn
               - !Sub ${PhotosBucket.Arn}/*
-            Condition: { Bool: { aws:SecureTransport: "false" } }
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
 
   DeliveryIntakeFunction:
     Type: AWS::Serverless::Function
@@ -802,8 +875,10 @@ Resources:
           DELIVERIES_TABLE: !Ref DeliveriesTable
           DEAD_LETTER_QUEUE_URL: !Ref DeliveryIntakeDLQ
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref DeliveriesTable }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt DeliveryIntakeDLQ.QueueName }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveriesTable
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt DeliveryIntakeDLQ.QueueName
       Events:
         Queue:
           Type: SQS
@@ -811,7 +886,8 @@ Resources:
             Queue: !GetAtt DeliveryIntakeQueue.Arn
             BatchSize: 10
             FunctionResponseTypes: [ReportBatchItemFailures]
-            ScalingConfig: { MaximumConcurrency: 5 }
+            ScalingConfig:
+              MaximumConcurrency: 5
 
   DeliveriesApiFunction:
     Type: AWS::Serverless::Function
@@ -825,7 +901,8 @@ Resources:
           DELIVERIES_TABLE: !Ref DeliveriesTable
           PHOTOS_BUCKET: !Ref PhotosBucket
       Policies:
-        - DynamoDBReadPolicy: { TableName: !Ref DeliveriesTable }
+        - DynamoDBReadPolicy:
+            TableName: !Ref DeliveriesTable
         - Statement:
             - Effect: Allow
               Action: s3:PutObject           # only to sign the browser's upload
@@ -833,10 +910,16 @@ Resources:
       Events:
         ListOpen:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /deliveries, Method: GET }
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /deliveries
+            Method: GET
         PhotoUpload:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: "/deliveries/{orderId}/photo", Method: POST }
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: "/deliveries/{orderId}/photo"
+            Method: POST
 
   DeliveryCompletionFunction:
     Type: AWS::Serverless::Function
@@ -850,8 +933,10 @@ Resources:
           DELIVERIES_TABLE: !Ref DeliveriesTable
           DEAD_LETTER_QUEUE_URL: !Ref PhotoUploadedDLQ
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref DeliveriesTable }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt PhotoUploadedDLQ.QueueName }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveriesTable
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt PhotoUploadedDLQ.QueueName
       Events:
         Queue:
           Type: SQS
@@ -859,7 +944,8 @@ Resources:
             Queue: !GetAtt PhotoUploadedQueue.Arn
             BatchSize: 10
             FunctionResponseTypes: [ReportBatchItemFailures]
-            ScalingConfig: { MaximumConcurrency: 5 }
+            ScalingConfig:
+              MaximumConcurrency: 5
 
   DeliveriesOutboxRelayFunction:
     Type: AWS::Serverless::Function
@@ -872,8 +958,10 @@ Resources:
         Variables:
           EVENT_SOURCE: onward.deliveries
       Policies:
-        - EventBridgePutEventsPolicy: { EventBusName: !Ref EventBus }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt StreamFailuresDLQ.QueueName }
+        - EventBridgePutEventsPolicy:
+            EventBusName: !Ref EventBus
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt StreamFailuresDLQ.QueueName
       Events:
         DeliveriesStream:
           Type: DynamoDB
@@ -911,20 +999,34 @@ Resources:
     Properties:
       TableName: !Sub ${ProjectName}-${Environment}-rider-alerts-ledger
       BillingMode: PAY_PER_REQUEST
-      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
-      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
-      TimeToLiveSpecification: { AttributeName: expiresAt, Enabled: true }
-      SSESpecification: { SSEEnabled: true }
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
 
   CustomerAlertsLedger:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: !Sub ${ProjectName}-${Environment}-customer-alerts-ledger
       BillingMode: PAY_PER_REQUEST
-      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
-      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
-      TimeToLiveSpecification: { AttributeName: expiresAt, Enabled: true }
-      SSESpecification: { SSEEnabled: true }
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
 
   RiderAlertsFunction:
     Type: AWS::Serverless::Function
@@ -940,14 +1042,19 @@ Resources:
           DEAD_LETTER_QUEUE_URL: !Ref RiderAlertsDLQ
           APP_URL: !If [HasFrontend, !Sub "https://${FrontendBranch}.${AmplifyApp.DefaultDomain}", ""]
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref RiderAlertsLedger }
-        - SNSPublishMessagePolicy: { TopicName: !GetAtt RiderAlertsTopic.TopicName }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt RiderAlertsDLQ.QueueName }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RiderAlertsLedger
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt RiderAlertsTopic.TopicName
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt RiderAlertsDLQ.QueueName
         - Statement:
             - Effect: Allow
               Action: [kms:GenerateDataKey*, kms:Decrypt]
               Resource: "*"
-              Condition: { StringEquals: { kms:ViaService: !Sub "sns.${AWS::Region}.amazonaws.com" } }
+              Condition:
+                StringEquals:
+                  kms:ViaService: !Sub "sns.${AWS::Region}.amazonaws.com"
       Events:
         Queue:
           Type: SQS
@@ -955,7 +1062,8 @@ Resources:
             Queue: !GetAtt RiderAlertsQueue.Arn
             BatchSize: 10
             FunctionResponseTypes: [ReportBatchItemFailures]
-            ScalingConfig: { MaximumConcurrency: 5 }
+            ScalingConfig:
+              MaximumConcurrency: 5
 
   CustomerAlertsFunction:
     Type: AWS::Serverless::Function
@@ -970,8 +1078,10 @@ Resources:
           LEDGER_TABLE: !Ref CustomerAlertsLedger
           DEAD_LETTER_QUEUE_URL: !Ref CustomerAlertsDLQ
       Policies:
-        - DynamoDBCrudPolicy: { TableName: !Ref CustomerAlertsLedger }
-        - SQSSendMessagePolicy: { QueueName: !GetAtt CustomerAlertsDLQ.QueueName }
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CustomerAlertsLedger
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt CustomerAlertsDLQ.QueueName
         - Statement:
             - Effect: Allow
               Action: [sns:Publish, sns:Subscribe]
@@ -979,7 +1089,9 @@ Resources:
             - Effect: Allow
               Action: [kms:GenerateDataKey*, kms:Decrypt]
               Resource: "*"
-              Condition: { StringEquals: { kms:ViaService: !Sub "sns.${AWS::Region}.amazonaws.com" } }
+              Condition:
+                StringEquals:
+                  kms:ViaService: !Sub "sns.${AWS::Region}.amazonaws.com"
       Events:
         Queue:
           Type: SQS
@@ -987,7 +1099,8 @@ Resources:
             Queue: !GetAtt CustomerAlertsQueue.Arn
             BatchSize: 10
             FunctionResponseTypes: [ReportBatchItemFailures]
-            ScalingConfig: { MaximumConcurrency: 5 }
+            ScalingConfig:
+              MaximumConcurrency: 5
 
   # ===========================================================================
   # Logs: keep 14 days, so log storage does not grow forever
@@ -1243,7 +1356,9 @@ Resources:
       AccessToken: !Sub "{{resolve:secretsmanager:${GitHubTokenSecretName}:SecretString:token}}"
       Platform: WEB
       CustomRules:
-        - { Source: "/<*>", Target: /index.html, Status: "404-200" }
+        - Source: "/<*>"
+          Target: /index.html
+          Status: "404-200"
       CustomHeaders: |
         customHeaders:
           - pattern: '**'
@@ -1257,8 +1372,10 @@ Resources:
               - key: Referrer-Policy
                 value: same-origin
       Tags:
-        - { Key: Project, Value: !Ref ProjectName }
-        - { Key: Environment, Value: !Ref Environment }
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
 
   AmplifyBranch:
     Type: AWS::Amplify::Branch
@@ -1269,11 +1386,16 @@ Resources:
       Stage: !If [IsProd, PRODUCTION, DEVELOPMENT]
       EnableAutoBuild: true
       EnvironmentVariables:
-        - { Name: ONWARD_API_URL, Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}" }
-        - { Name: ONWARD_USER_POOL_ID, Value: !Ref UserPool }
-        - { Name: ONWARD_USER_POOL_CLIENT_ID, Value: !Ref UserPoolClient }
-        - { Name: ONWARD_REGION, Value: !Ref AWS::Region }
-        - { Name: ONWARD_ENVIRONMENT, Value: !Ref Environment }
+        - Name: ONWARD_API_URL
+          Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+        - Name: ONWARD_USER_POOL_ID
+          Value: !Ref UserPool
+        - Name: ONWARD_USER_POOL_CLIENT_ID
+          Value: !Ref UserPoolClient
+        - Name: ONWARD_REGION
+          Value: !Ref AWS::Region
+        - Name: ONWARD_ENVIRONMENT
+          Value: !Ref Environment
 
 Outputs:
   ApiUrl:
