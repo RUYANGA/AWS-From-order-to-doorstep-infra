@@ -4,7 +4,7 @@
 - Architecture diagram: https://claude.ai/artifact/XuMA9kDRK6nnjh6dtwNQtt (text version in `docs/architecture.md`)
 
 A serverless, event-driven ordering and delivery system on AWS, defined in one
-AWS SAM template (`template.yaml` in this repository) and deployable unchanged to two
+AWS SAM template (`templates/template.yaml` in this repository) and deployable unchanged to two
 environments: **test** (eu-west-1, Ireland) and **prod** (eu-central-1,
 Frankfurt). Backend in Python 3.12 on AWS Lambda (Arm). Frontend: one static
 web app for customers and riders, hosted by AWS Amplify.
@@ -20,8 +20,9 @@ The system lives in **two repositories**, cloned side by side:
 workspace/
 ├── from-order-to-doorstep-app/      # app repository
 └── from-order-to-doorstep-infra/    # this repository
-    ├── template.yaml                # the whole system, one SAM template
-    │                                #   CodeUri -> ../from-order-to-doorstep-app/src/...
+    ├── templates/
+    │   └── template.yaml            # the whole system, one SAM template
+    │                                #   CodeUri -> ../../from-order-to-doorstep-app/src/...
     ├── samconfig.toml               # test + prod environments (Region, stack, tags)
     ├── config/                      # example.env (real <env>.env files are git-ignored)
     ├── scripts/                     # deploy, break/recover, status, security checks, poison test
@@ -100,7 +101,7 @@ sign-up.
 ```bash
 scripts/store-github-token.sh prod
 cp config/example.env config/prod.env && $EDITOR config/prod.env
-scripts/deploy.sh prod       # = sam deploy --config-env prod  -> onward-prod in eu-central-1
+scripts/deploy.sh prod       # = sam deploy --config-env prod --config-file samconfig.toml -> onward-prod in eu-central-1
 ```
 
 Everything that differs (stack name, Region, `Environment` parameter, tags) is
@@ -144,7 +145,7 @@ approval.
 | Malformed message doesn't block good ones | `scripts/send-poison.sh test` → DLQ table with `rejectReason` |
 | Direct photo request refused; photo bypassed backend | `scripts/security-checks.sh` anonymous GET → 403; deliveries API log only shows "photo upload form issued" |
 | No credentials in repo | `gitleaks detect` (also runs in the pipeline); rider seeding uses emails only |
-| Second environment / rebuild from repo | `scripts/deploy.sh prod`, or `sam deploy --config-env prod` |
+| Second environment / rebuild from repo | `scripts/deploy.sh prod`, or `sam deploy --config-env prod --config-file "$PWD/samconfig.toml"` |
 
 ## Cost (Finance Lead)
 
@@ -157,7 +158,7 @@ server-based design are in the discovery report.
 
 ```bash
 (cd ../from-order-to-doorstep-app && python3 -m pytest -q tests)   # roles, poison handling, idempotency, event contents
-sam validate --lint
+sam validate --lint --template-file templates/template.yaml
 ```
 
 ## Company standards

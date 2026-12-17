@@ -1,10 +1,13 @@
 # SAM CLI configuration: one template, two environments in two Regions.
-# Nothing environment-specific lives in template.yaml; it all lives here
+# Nothing environment-specific lives in templates/template.yaml; it all lives here
 # (plus rider emails / repo URL, supplied at deploy time from config/<env>.env
 # or from the pipeline's repository variables).
 #
-#   sam deploy --config-env test     -> stack onward-test in eu-west-1
-#   sam deploy --config-env prod     -> stack onward-prod in eu-central-1
+# SAM looks for this file next to the template, so commands pass it explicitly
+# (scripts/deploy.sh does this):
+#   sam build  --template-file templates/template.yaml --config-file "$PWD/samconfig.toml"
+#   sam deploy --config-env test --config-file "$PWD/samconfig.toml"  -> onward-test in eu-west-1
+#   sam deploy --config-env prod --config-file "$PWD/samconfig.toml"  -> onward-prod in eu-central-1
 version = 0.1
 
 [default.global.parameters]

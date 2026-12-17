@@ -12,12 +12,13 @@ CONF="${INFRA_DIR}/config/${ENVIRONMENT}.env"
 # shellcheck disable=SC1090
 source "$CONF"
 
-# SAM reads template.yaml and samconfig.toml from the infra folder; the
+# The template is templates/template.yaml and the settings samconfig.toml; the
 # function code it builds comes from the app repository, cloned next to this
 # one as ../from-order-to-doorstep-app.
 cd "$INFRA_DIR"
 [ -d ../from-order-to-doorstep-app/src ] || { echo "Clone the app repository next to this one: ../from-order-to-doorstep-app"; exit 1; }
-sam build
+SAM_CONFIG="${INFRA_DIR}/samconfig.toml"
+sam build --template-file templates/template.yaml --config-file "$SAM_CONFIG"
 # SAM rejects "Key=" with an empty value, so only pass settings that are set;
 # the rest fall back to the template defaults.
 OVERRIDES=("Environment=${ENVIRONMENT}")
@@ -29,7 +30,7 @@ add Rider4Email "${RIDER4_EMAIL:-}"
 add FrontendRepositoryUrl "${FRONTEND_REPOSITORY_URL:-}"
 add FrontendBranch "${FRONTEND_BRANCH:-main}"
 add AlarmEmail "${ALARM_EMAIL:-}"
-sam deploy --config-env "$ENVIRONMENT" --no-fail-on-empty-changeset --parameter-overrides "${OVERRIDES[@]}"
+sam deploy --config-env "$ENVIRONMENT" --config-file "$SAM_CONFIG" --no-fail-on-empty-changeset --parameter-overrides "${OVERRIDES[@]}"
 
 APP_ID="$(output AmplifyAppId || true)"
 if [ -n "$APP_ID" ] && [ "$APP_ID" != "None" ]; then
