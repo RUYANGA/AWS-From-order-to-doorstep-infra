@@ -1,0 +1,17 @@
+# Infra CI: validate and lint the one SAM template.
+name: Infra - validate template
+description: sam validate --lint on from-order-to-doorstep-infra/template.yaml.
+inputs:
+  region:
+    description: Region used for validation.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: aws-actions/setup-sam@v2
+      with: { use-installer: true }
+    - shell: bash
+      run: pip install cfn-lint
+    - shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      run: sam validate --lint --region "${{ inputs.region }}"

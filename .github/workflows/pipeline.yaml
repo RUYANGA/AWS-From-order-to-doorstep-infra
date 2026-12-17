@@ -1,0 +1,179 @@
+# Infra repository pipeline: from-order-to-doorstep-infra
+# (the one SAM template, samconfig.toml, ops scripts).
+#
+# Two-stage pipeline in the shape `sam pipeline init` generates. The template's
+# CodeUri entries point at ../from-order-to-doorstep-app/src, so every job that
+# builds checks out BOTH repositories side by side:
+#   $GITHUB_WORKSPACE/from-order-to-doorstep-infra   (this repository)
+#   $GITHUB_WORKSPACE/from-order-to-doorstep-app     (vars.APP_REPOSITORY)
+#
+# Stage resources (pipeline execution role, CloudFormation execution role,
+# artifacts bucket) come from `sam pipeline bootstrap`, run once per stage:
+#   sam pipeline bootstrap --stage test --region eu-west-1    --permissions-provider oidc ...
+#   sam pipeline bootstrap --stage prod --region eu-central-1 --permissions-provider oidc ...
+# Their ARNs go in repository *variables* (not secrets). Credentials come from
+# GitHub OIDC: no AWS access keys exist anywhere.
+#
+# Settings in this repository:
+#   variables TESTING_/PROD_ PIPELINE_EXECUTION_ROLE, CLOUDFORMATION_EXECUTION_ROLE,
+#             ARTIFACTS_BUCKET; TEST_/PROD_ RIDER1_EMAIL, RIDER2_EMAIL;
+#             APP_REPOSITORY (owner/from-order-to-doorstep-app); APP_BRANCH (default main)
+#   secret    APP_REPO_TOKEN  only if the app repository is private
+#             (fine-grained, app repo only, Contents read-only)
+#
+# Triggers: push to main here, "app-updated" from the app repository's CI,
+# or a manual run. Test (eu-west-1) is deployed every time; prod
+# (eu-central-1) only on a manual run with deploy_prod=true, behind the
+# "production" environment approval, from the very same packaged template.
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [app-updated]
+  workflow_dispatch:
+    inputs:
+      deploy_prod:
+        description: Also deploy to production (eu-central-1)
+        type: boolean
+        default: false
+      app_ref:
+        description: App repository branch, tag or commit to deploy (default APP_BRANCH)
+        type: string
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  INFRA_DIR: from-order-to-doorstep-infra
+  APP_DIR: from-order-to-doorstep-app
+  APP_REF: ${{ github.event.client_payload.ref || inputs.app_ref || vars.APP_BRANCH || 'main' }}
+  PYTHON_VERSION: "3.12"
+
+  TESTING_STACK_NAME: onward-test
+  TESTING_REGION: eu-west-1
+  TESTING_PIPELINE_EXECUTION_ROLE: ${{ vars.TESTING_PIPELINE_EXECUTION_ROLE }}
+  TESTING_CLOUDFORMATION_EXECUTION_ROLE: ${{ vars.TESTING_CLOUDFORMATION_EXECUTION_ROLE }}
+  TESTING_ARTIFACTS_BUCKET: ${{ vars.TESTING_ARTIFACTS_BUCKET }}
+
+  PROD_STACK_NAME: onward-prod
+  PROD_REGION: eu-central-1
+  PROD_PIPELINE_EXECUTION_ROLE: ${{ vars.PROD_PIPELINE_EXECUTION_ROLE }}
+  PROD_CLOUDFORMATION_EXECUTION_ROLE: ${{ vars.PROD_CLOUDFORMATION_EXECUTION_ROLE }}
+  PROD_ARTIFACTS_BUCKET: ${{ vars.PROD_ARTIFACTS_BUCKET }}
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: No secrets in the repository
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: "${{ env.INFRA_DIR }}" }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.APP_REPOSITORY }}
+          ref: ${{ env.APP_REF }}
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }}
+          path: ${{ env.APP_DIR }}
+      - name: App - unit tests
+        uses: ./from-order-to-doorstep-app/.github/actions/test
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Infra - validate template
+        uses: ./from-order-to-doorstep-infra/.github/actions/validate
+        with: { region: "${{ env.TESTING_REGION }}" }
+
+  build-and-package:
+    needs: [secret-scan, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: "${{ env.INFRA_DIR }}" }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.APP_REPOSITORY }}
+          ref: ${{ env.APP_REF }}
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }}
+          path: ${{ env.APP_DIR }}
+      - uses: ./from-order-to-doorstep-infra/.github/actions/build
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Package for test
+        uses: ./from-order-to-doorstep-infra/.github/actions/package
+        with:
+          region: ${{ env.TESTING_REGION }}
+          pipeline-role: ${{ env.TESTING_PIPELINE_EXECUTION_ROLE }}
+          artifacts-bucket: ${{ env.TESTING_ARTIFACTS_BUCKET }}
+          output-file: packaged-testing.yaml
+          session-name: testing-packaging
+      - name: Package for prod
+        uses: ./from-order-to-doorstep-infra/.github/actions/package
+        with:
+          region: ${{ env.PROD_REGION }}
+          pipeline-role: ${{ env.PROD_PIPELINE_EXECUTION_ROLE }}
+          artifacts-bucket: ${{ env.PROD_ARTIFACTS_BUCKET }}
+          output-file: packaged-prod.yaml
+          session-name: prod-packaging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packaged
+          path: |
+            ${{ env.INFRA_DIR }}/packaged-testing.yaml
+            ${{ env.INFRA_DIR }}/packaged-prod.yaml
+
+  deploy-testing:
+    needs: build-and-package
+    runs-on: ubuntu-latest
+    environment: testing
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: "${{ env.INFRA_DIR }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: packaged, path: "${{ env.INFRA_DIR }}" }
+      - name: Deploy test
+        uses: ./from-order-to-doorstep-infra/.github/actions/deploy
+        with:
+          environment: test
+          region: ${{ env.TESTING_REGION }}
+          pipeline-role: ${{ env.TESTING_PIPELINE_EXECUTION_ROLE }}
+          cloudformation-role: ${{ env.TESTING_CLOUDFORMATION_EXECUTION_ROLE }}
+          artifacts-bucket: ${{ env.TESTING_ARTIFACTS_BUCKET }}
+          packaged-template: packaged-testing.yaml
+          rider1-email: ${{ vars.TEST_RIDER1_EMAIL }}
+          rider2-email: ${{ vars.TEST_RIDER2_EMAIL }}
+          frontend-repository-url: ${{ github.server_url }}/${{ vars.APP_REPOSITORY }}
+          frontend-branch: ${{ vars.APP_BRANCH || 'main' }}
+
+  deploy-prod:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_prod
+    needs: deploy-testing
+    runs-on: ubuntu-latest
+    environment: production        # configure required reviewers on this environment
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: "${{ env.INFRA_DIR }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: packaged, path: "${{ env.INFRA_DIR }}" }
+      - name: Deploy prod (same template, different parameters and Region)
+        uses: ./from-order-to-doorstep-infra/.github/actions/deploy
+        with:
+          environment: prod
+          region: ${{ env.PROD_REGION }}
+          pipeline-role: ${{ env.PROD_PIPELINE_EXECUTION_ROLE }}
+          cloudformation-role: ${{ env.PROD_CLOUDFORMATION_EXECUTION_ROLE }}
+          artifacts-bucket: ${{ env.PROD_ARTIFACTS_BUCKET }}
+          packaged-template: packaged-prod.yaml
+          rider1-email: ${{ vars.PROD_RIDER1_EMAIL }}
+          rider2-email: ${{ vars.PROD_RIDER2_EMAIL }}
+          frontend-repository-url: ${{ github.server_url }}/${{ vars.APP_REPOSITORY }}
+          frontend-branch: ${{ vars.APP_BRANCH || 'main' }}

@@ -1,0 +1,21 @@
+# Infra: build every function and the layer. The template's CodeUri entries
+# point at ../from-order-to-doorstep-app/src, so the app code is built here.
+name: Infra - sam build
+description: Build the SAM application from from-order-to-doorstep-infra/.
+inputs:
+  python-version:
+    description: Python version (matches the Lambda runtime).
+    default: "3.12"
+  template:
+    description: Template file, relative to from-order-to-doorstep-infra/.
+    default: template.yaml
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "${{ inputs.python-version }}" }
+    - uses: aws-actions/setup-sam@v2
+      with: { use-installer: true }
+    - shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      run: sam build --template "${{ inputs.template }}"

@@ -1,0 +1,24 @@
+# Infra: package the built application for one stage (Region + artifacts
+# bucket from `sam pipeline bootstrap`). Credentials come from GitHub OIDC.
+name: Infra - sam package
+description: Assume a stage's pipeline role and package the built template.
+inputs:
+  region:              { description: Stage Region, required: true }
+  pipeline-role:       { description: Pipeline execution role ARN, required: true }
+  artifacts-bucket:    { description: Artifacts bucket name, required: true }
+  output-file:         { description: Packaged template file name, required: true }
+  session-name:        { description: Role session name, required: true }
+runs:
+  using: composite
+  steps:
+    - uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-region: ${{ inputs.region }}
+        role-to-assume: ${{ inputs.pipeline-role }}
+        role-session-name: ${{ inputs.session-name }}
+        role-duration-seconds: 3600
+    - shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      run: >
+        sam package --s3-bucket "${{ inputs.artifacts-bucket }}" --region "${{ inputs.region }}"
+        --output-template-file "${{ inputs.output-file }}"
