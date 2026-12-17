@@ -8,7 +8,7 @@ inputs:
     default: "3.12"
   template:
     description: Template file, relative to from-order-to-doorstep-infra/.
-    default: template.yaml
+    default: templates/template.yaml
 runs:
   using: composite
   steps:
@@ -18,4 +18,4 @@ runs:
       with: { use-installer: true }
     - shell: bash
       working-directory: ${{ github.action_path }}/../../..
-      run: sam build --template "${{ inputs.template }}"
+      run: sam build --template-file "${{ inputs.template }}" --config-file "$PWD/samconfig.toml"

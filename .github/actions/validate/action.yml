@@ -1,6 +1,6 @@
 # Infra CI: validate and lint the one SAM template.
 name: Infra - validate template
-description: sam validate --lint on from-order-to-doorstep-infra/template.yaml.
+description: sam validate --lint on templates/template.yaml.
 inputs:
   region:
     description: Region used for validation.
@@ -14,4 +14,4 @@ runs:
       run: pip install cfn-lint
     - shell: bash
       working-directory: ${{ github.action_path }}/../../..
-      run: sam validate --lint --region "${{ inputs.region }}"
+      run: sam validate --lint --template-file templates/template.yaml --region "${{ inputs.region }}"
